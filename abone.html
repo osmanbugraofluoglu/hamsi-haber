@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abone Ol | Hamsi Haber</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <img src="assets/hamsi.png" alt="Hamsi Haber Logosu" class="logo">
+        <h1>HAMSİ HABER</h1>
+        <p class="slogan">"TRABZONSPOR HAKKINDA HER ŞEY"</p>
+    </header>
+
+    <nav class="site-nav">
+        <a href="index.html" class="nav-link">ANA SAYFA</a>
+        <a href="kadro.html" class="nav-link">KADRO & İSTATİSTİK</a>
+        <a href="branslar.html" class="nav-link">DİĞER BRANŞLAR</a>
+        <a href="tarihce.html" class="nav-link">TARİHÇE</a>
+        <a href="abone.html" class="nav-link active">ABONE OL</a>
+    </nav>
+
+    <div class="container">
+        <div class="form-container">
+            <h2>Hamsi Haber'e Abone Ol</h2>
+            
+            <form action="tesekkur.html" method="get" enctype="multipart/form-data">
+                
+                <fieldset>
+                    <legend>Kişisel Bilgiler</legend>
+                    
+                    <div class="form-group">
+                        <label for="ad_soyad">Adınız Soyadınız:</label>
+                        <input type="text" id="ad_soyad" name="ad_soyad" class="form-control" placeholder="Örn: İbrahim Yattara" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email_adresi">E-posta Adresiniz:</label>
+                        <input type="email" id="email_adresi" name="email_adresi" class="form-control" placeholder="xxx@mail.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tel_no">Telefon Numaranız:</label>
+                        <input type="tel" id="tel_no" name="tel_no" class="form-control" placeholder="05XX XXX XX XX" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profil_fotograf">Profil Fotoğrafı Yükle (Opsiyonel):</label>
+                        <input type="file" id="profil_fotograf" name="profil_fotograf" accept="image/*" class="form-control" style="padding: 9px;">
+                        <p class="file-info">Sadece .jpg, .png veya .jpeg formatında yükleme yapınız.</p>
+                    </div>
+                </fieldset>
+
+                <fieldset class="secondary-fieldset">
+                    <legend>Abonelik Detayları</legend>
+                    
+                    <div class="form-group">
+                        <label for="paket_secimi">Abonelik Tipini Seçiniz:</label>
+                        <select id="paket_secimi" name="paket_secimi" class="form-control" required>
+                            <option value="" disabled selected>Lütfen bir paket seçin...</option>
+                            <option value="ucretsiz">Ücretsiz</option>
+                            <option value="standart">Standart</option>
+                            <option value="premium">Premium</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Hangi Kategorilerle İlgileniyorsunuz?</label>
+                        <div class="checkbox-group">
+                            <label for="kategori_futbol">
+                                <input type="checkbox" id="kategori_futbol" name="kategori_futbol" value="futbol"> Futbol
+                            </label>
+                            <label for="kategori_basketbol">
+                                <input type="checkbox" id="kategori_basketbol" name="kategori_basketbol" value="basketbol"> Basketbol
+                            </label>
+                            <label for="kategori_transfer">
+                                <input type="checkbox" id="kategori_transfer" name="kategori_transfer" value="transfer"> Transfer
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mesaj_kutusu">Bize Mesajınız:</label>
+                        <textarea id="mesaj_kutusu" name="mesaj_kutusu" class="form-control" rows="4"></textarea>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn-submit">ABONELİĞİ TAMAMLA</button>
+            </form>
+
+            <div class="external-link-container">
+                <a href="https://www.trabzonspor.org.tr/tr/giris-yap" target="_blank" class="btn-external">
+                    Trabzonspor Kulübü'ne üye olmak için buraya tıklayın
+                </a>
+                <p><em>(Resmi Trabzonspor sayfasına yönlendirileceksiniz)</em></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Hamsi Haber</p>
+            <p class="contact-info">
+                Bize Ulaşın: 
+                <a href="mailto:hamsihaber61@xyz.com" class="contact-link">
+                    <strong>hamsihaber61@xyz.com</strong>
+                </a>
+            </p>
+            <p class="creator"><em>Hazırlayan: O.B.O.</em></p>
+        </div>
+    </footer>
+</body>
+</html>

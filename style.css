@@ -1,0 +1,555 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bordo: #800000;
+    --mavi: #6495ED;
+    --arka-plan: #f0f2f5;
+    --metin-koyu: #333333;
+    --beyaz: #ffffff;
+    --hafif-golge: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    background-color: var(--arka-plan);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--metin-koyu);
+}
+
+/* --- HEADER & NAV --- */
+.site-header {
+    background-color: var(--bordo);
+    color: var(--beyaz);
+    padding: 30px;
+    text-align: center;
+}
+
+.site-header .logo {
+    width: 120px;
+}
+
+.site-header h1 {
+    font-size: 40px;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.site-header .slogan {
+    color: var(--mavi);
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.site-nav {
+    background-color: var(--mavi);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--hafif-golge);
+}
+
+.nav-link {
+    color: var(--beyaz);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--bordo);
+}
+
+/* --- LAYOUT --- */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 7fr 2.5fr;
+    gap: 30px;
+    align-items: start;
+}
+
+@media (max-width: 992px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.content {
+    background-color: var(--beyaz);
+    border-radius: 8px;
+    box-shadow: var(--hafif-golge);
+    padding: 30px;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* --- HABER KARTLARI --- */
+.news-card {
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #e0e0e0;
+    transition: transform 0.3s ease;
+}
+
+.news-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.news-card:hover {
+    transform: translateY(-3px);
+}
+
+.news-title {
+    color: var(--bordo);
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.news-text {
+    line-height: 1.6;
+}
+
+/* --- TEKLİ RESİM (Fatih Tekke Vb.) --- */
+.news-image-wrapper {
+    margin-bottom: 15px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.news-image-wrapper img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.news-image-wrapper figcaption {
+    text-align: center;
+    font-size: 14px;
+    color: var(--metin-koyu);
+    opacity: 0.8;
+    margin-top: 8px;
+}
+
+/* --- GALERİ DÜZENİ (Ana Sayfa Işık & Branşlar Basketbol Ortak) --- */
+.news-gallery {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.gallery-item {
+    flex: 1; 
+    overflow: hidden; 
+    border-radius: 8px;
+    margin: 0;
+    box-shadow: var(--hafif-golge);
+    background-color: #f8f9fa;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 350px; 
+    object-fit: cover; 
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item figcaption {
+    text-align: center;
+    font-size: 13px;
+    padding: 10px;
+    font-weight: bold;
+    color: var(--metin-koyu);
+    border-top: 2px solid var(--mavi);
+}
+
+/* Her iki resim yapısı için ortak hover zoom efekti */
+.news-card:hover .news-image-wrapper img,
+.news-card:hover .gallery-item img {
+    transform: scale(1.03);
+}
+
+/* --- WIDGET (Yan Panel) --- */
+.widget {
+    background-color: var(--beyaz);
+    border-radius: 8px;
+    box-shadow: var(--hafif-golge);
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.widget:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.widget-title {
+    color: var(--bordo);
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+/* Widget İçi Liste Tasarımları (Ayın Oyuncuları, Skorerler) */
+.widget ul, .widget ol.custom-list {
+    padding: 0;
+    margin: 0;
+    list-style-position: inside;
+}
+
+.widget ul li, .widget ol.custom-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.widget ul li:last-child, .widget ol.custom-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.widget ul li strong, .widget ol.custom-list li strong {
+    color: var(--bordo);
+}
+
+/* Ayın oyuncuları için sağa sola yaslama */
+.widget ul.flex-list li {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Sıradaki Maçlar Özel Sınıfı */
+.next-matches {
+    display: flex;
+    flex-direction: column;
+}
+
+.match-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.match-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.match-teams {
+    font-weight: bold;
+    color: var(--metin-koyu);
+    margin-bottom: 5px;
+}
+
+.match-time {
+    color: var(--bordo);
+    font-size: 14px;
+}
+
+/* --- TABLOLAR --- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 15px;
+}
+
+.data-table th {
+    color: var(--metin-koyu);
+    padding: 12px 5px;
+    border-bottom: 2px solid var(--bordo);
+    font-weight: bold;
+}
+
+.data-table td {
+    padding: 10px 5px;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr:not(.highlight-row):hover {
+    background-color: #f9f9f9;
+}
+
+/* Tablo Vurguları */
+.highlight-row {
+    background-color: var(--bordo) !important;
+    color: var(--beyaz) !important;
+    font-weight: bold;
+}
+
+.highlight-text {
+    color: var(--bordo);
+    font-weight: bold;
+}
+
+/* Kadro Sayfası Satır Renkleri ve Dikey Hizalama */
+.row-kaleci { background-color: #fff9e6; } 
+.row-defans { background-color: #f0f7ff; } 
+.row-orta-saha { background-color: #f5f5f5; } 
+.row-forvet { background-color: #fff0f0; } 
+
+.data-table td[rowspan] {
+    font-weight: bold;
+    color: var(--bordo);
+    border-right: 2px solid #ddd;
+    vertical-align: middle;
+}
+
+.widget .data-table th, 
+.widget .data-table td {
+    font-size: 14px;
+    padding: 8px 0;
+}
+
+/* --- FOOTER --- */
+.site-footer {
+    background-color: var(--bordo);
+    color: var(--beyaz);
+    padding: 30px 0;
+    text-align: center;
+    border-top: 5px solid var(--mavi);
+    margin-top: 40px;
+}
+
+.site-footer p {
+    margin-bottom: 10px;
+}
+
+.site-footer p:last-child {
+    margin-bottom: 0;
+}
+
+.contact-link {
+    color: var(--beyaz);
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--mavi);
+    text-decoration: none;
+}
+
+.creator {
+    font-size: 14px;
+    opacity: 0.8;
+}
+/* --- TARİHÇE SAYFASI ÖZEL SINIFLARI --- */
+.history-flex {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+/* Şampiyonluk Tabloları Özel Ayarı */
+.champ-table {
+    margin-bottom: 25px;
+}
+
+.champ-table thead th {
+    background-color: var(--bordo);
+    color: var(--beyaz);
+}
+
+.champ-table .coach-name {
+    text-align: center;
+    font-size: 13px;
+    color: var(--metin-koyu);
+    padding: 10px;
+}
+/* --- FORM SAYFASI (ABONE OL) ÖZEL SINIFLARI --- */
+.form-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background-color: var(--beyaz);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: var(--hafif-golge);
+}
+
+.form-container h2 {
+    color: var(--bordo);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+fieldset {
+    border: 2px solid var(--mavi);
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+fieldset.secondary-fieldset {
+    border-color: var(--bordo);
+}
+
+legend {
+    padding: 0 10px;
+    font-weight: bold;
+    color: var(--bordo);
+    font-size: 18px;
+}
+
+fieldset.secondary-fieldset legend {
+    color: var(--mavi);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--metin-koyu);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Kutulara tıklandığında oluşacak mavi parlama efekti */
+.form-control:focus {
+    outline: none;
+    border-color: var(--mavi);
+    box-shadow: 0 0 5px rgba(100, 149, 237, 0.4);
+}
+
+.file-info {
+    font-size: 13px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.checkbox-group {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+/* Checkbox ve yanındaki yazıyı tam ortalamak için */
+.checkbox-group label {
+    font-weight: normal;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--bordo);
+    color: var(--beyaz);
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #600000;
+}
+
+.external-link-container {
+    text-align: center;
+    margin-top: 40px;
+    border-top: 1px solid #eee;
+    padding-top: 30px;
+}
+
+.btn-external {
+    display: inline-block;
+    background-color: var(--mavi);
+    color: var(--beyaz);
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+    margin-bottom: 10px;
+}
+
+.btn-external:hover {
+    background-color: #4a7bd1;
+}
+
+.external-link-container p {
+    font-size: 13px;
+    color: #666;
+}
+/* --- TEŞEKKÜR SAYFASI ÖZEL SINIFLARI --- */
+.success-container {
+    max-width: 600px;
+    margin: 80px auto;
+    background-color: var(--beyaz);
+    padding: 50px;
+    border-radius: 8px;
+    box-shadow: var(--hafif-golge);
+    text-align: center;
+}
+
+.success-logo {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+.success-title {
+    color: var(--bordo);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.success-text {
+    font-size: 18px;
+    color: var(--metin-koyu);
+    margin-bottom: 30px;
+}
